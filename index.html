@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Day by Day Fashions | Quality Tailoring Since 2005</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #2c1810;
+            background-color: #fffaf5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary: #9b2e2e;
+            --primary-dark: #7a2323;
+            --secondary: #d4a373;
+            --accent: #e9c46a;
+            --light: #fffaf5;
+            --dark: #2c1810;
+            --cream: #fef7e8;
+            --gold: #c9a03d;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--secondary);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(155,46,46,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            background: linear-gradient(135deg, #fef7e8 0%, #ffe6d5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 5%;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .experience-badge {
+            background: var(--gold);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0.5rem auto 0;
+        }
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            background: var(--cream);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .service-icon i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        .service-card h3 {
+            padding: 1.5rem 1.5rem 0.5rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            padding: 0 1.5rem;
+            color: #666;
+        }
+
+        .service-price {
+            padding: 1rem 1.5rem 1.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Gallery */
+        .gallery-categories {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .cat-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            margin: 0.25rem;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .gallery-info {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .gallery-info h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .request-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* Process Timeline */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-step {
+            flex: 1;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .testimonial-card i {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card h4 {
+            color: var(--primary);
+        }
+
+        /* FAQ */
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1rem 1.5rem;
+            background: var(--cream);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1rem 1.5rem;
+            max-height: 200px;
+        }
+
+        /* Fabric Tips */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tip-card {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            width: 30px;
+            margin-right: 1rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+
+        .hours {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1rem;
+        }
+
+        .modal-content input, .modal-content select, .modal-content textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .modal-content input[type="file"] {
+            padding: 5px;
+        }
+
+        /* Floating WhatsApp */
+        .float-wa {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .float-wa:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .timeline {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="logo">
+        <h2>Day by Day Fashions</h2>
+        <p>Quality Tailoring Since 2005</p>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <div class="experience-badge">
+            <i class="fas fa-award"></i> 20+ Years of Excellence
+        </div>
+        <h1>Day by Day Fashions</h1>
+        <p class="tagline">Where Creativity Meets Precision • Custom Tailoring • Unique Designs</p>
+        <button class="btn-primary" onclick="openRequestModal()">Request a Style</button>
+        <a href="#gallery" class="btn-outline" style="margin-left: 1rem;">Browse Styles</a>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section>
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fas fa-clock"></i>
+            <h3>20 Years Experience</h3>
+            <p>Two decades of perfecting the art of tailoring</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-lightbulb"></i>
+            <h3>Creative Designs</h3>
+            <p>Inventing new styles uniquely for you</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-hand-sparkles"></i>
+            <h3>Neat & Precise</h3>
+            <p>Attention to every stitch and detail</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-smile"></i>
+            <h3>100% Client Happiness</h3>
+            <p>Your satisfaction is our priority</p>
+        </div>
+    </div>
+</section>
+
+<!-- Services with Pricing -->
+<section id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-tshirt"></i></div>
+            <h3>Kitenge Designs</h3>
+            <p>Beautiful African print designs, custom fitted to perfection</p>
+            <div class="service-price">Affordable Pricing • Call for Quote</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-circle"></i></div>
+            <h3>Circular Dresses</h3>
+            <p>Elegant circular cuts, flowing and stylish</p>
+            <div class="service-price">Affordable Pricing • Call for Quote</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>School Uniforms</h3>
+            <p>Durable, well-fitted uniforms for all schools</p>
+            <div class="service-price">Affordable Pricing • Call for Quote</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-palette"></i></div>
+            <h3>Creative Designs</h3>
+            <p>Anything creative! Bring your ideas, we bring them to life</p>
+            <div class="service-price">Affordable Pricing • Call for Quote</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-cut"></i></div>
+            <h3>Alterations & Repairs</h3>
+            <p>Perfect fitting, repairs, and adjustments</p>
+            <div class="service-price">Affordable Pricing • Call for Quote</div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+    <h2 class="section-title">Style Gallery</h2>
+    <div class="gallery-categories">
+        <button class="cat-btn active" onclick="filterGallery('all')">All</button>
+        <button class="cat-btn" onclick="filterGallery('kitenge')">Kitenge</button>
+        <button class="cat-btn" onclick="filterGallery('circular')">Circular</button>
+        <button class="cat-btn" onclick="filterGallery('uniforms')">Uniforms</button>
+        <button class="cat-btn" onclick="filterGallery('creative')">Creative</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+        <!-- Gallery items will be populated by JavaScript -->
+    </div>
+</section>
+
+<!-- Process Timeline -->
+<section style="background: var(--cream);">
+    <h2 class="section-title">How It Works</h2>
+    <div class="timeline">
+        <div class="timeline-step"><div class="step-number">1</div><h4>Request Style</h4><p>Select your favorite design</p></div>
+        <div class="timeline-step"><div class="step-number">2</div><h4>We Contact You</h4><p>Via WhatsApp within 24hrs</p></div>
+        <div class="timeline-step"><div class="step-number">3</div><h4>Come for Measuring</h4><p>1 day after request</p></div>
+        <div class="timeline-step"><div class="step-number">4</div><h4>Creation</h4><p>We craft your outfit</p></div>
+        <div class="timeline-step"><div class="step-number">5</div><h4>Final Fitting</h4><p>Pick up & enjoy!</p></div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <h2 class="section-title">About Us</h2>
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <i class="fas fa-user-circle" style="font-size: 4rem; color: var(--primary); margin-bottom: 1rem;"></i>
+        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+            For over <strong>20 years</strong>, Day by Day Fashions has been transforming fabric into wearable art. 
+            Our passion lies in <strong>inventing new styles</strong> and ensuring every piece is crafted with <strong>neatness and precision</strong>.
+        </p>
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+            We believe that every client deserves to feel beautiful and confident in their outfit. 
+            Whether it's a stunning kitenge dress, a creative design, or a perfectly fitted uniform, 
+            we pour our heart into every stitch. Your happiness is our greatest reward.
+        </p>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section style="background: var(--cream);">
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p>"Best tailor ever! Her attention to detail and creativity is unmatched. My kitenge dress was absolutely perfect."</p>
+            <h4>- Mary W.</h4>
+        </div>
+        <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p>"I brought a design I saw online and she recreated it beautifully. Very professional and affordable prices."</p>
+            <h4>- James K.</h4>
+        </div>
+        <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p>"The best tailor in Kiburu! My daughter's school uniform fits perfectly and has lasted long. Highly recommend!"</p>
+            <h4>- Grace N.</h4>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-grid" id="faqContainer"></div>
+</section>
+
+<!-- Fabric Care Tips -->
+<section style="background: var(--cream);">
+    <h2 class="section-title">Fabric Care Tips</h2>
+    <div class="tips-grid">
+        <div class="tip-card"><i class="fas fa-tint"></i><h4>Kitenge Care</h4><p>Wash in cold water, avoid harsh detergents, air dry in shade</p></div>
+        <div class="tip-card"><i class="fas fa-iron"></i><h4>Ironing</h4><p>Iron on reverse side to preserve colors and patterns</p></div>
+        <div class="tip-card"><i class="fas fa-box"></i><h4>Storage</h4><p>Store in cool, dry place. Use breathable garment bags</p></div>
+        <div class="tip-card"><i class="fas fa-hand-sparkles"></i><h4>Stain Removal</h4><p>Spot clean immediately, consult us for delicate fabrics</p></div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+            <p>Kiburu, near Star Energy Gas Station</p>
+            <p><i class="fas fa-phone"></i> 0725 466 781</p>
+            <p><i class="fab fa-whatsapp"></i> WhatsApp: 0725 466 781</p>
+            <a href="https://wa.me/254725466781?text=Hello!%20I'm%20interested%20in%20your%20tailoring%20services" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+            <div class="hours">
+                <h3><i class="far fa-clock"></i> Working Hours</h3>
+                <p>Monday - Sunday: 8:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+        <div class="contact-info">
+            <h3><i class="fas fa-info-circle"></i> Quick Info</h3>
+            <p><strong>📍 Landmark:</strong> Near Star Energy Gas Station, Kiburu</p>
+            <p><strong>✂️ Specialties:</strong> Kitenge, Circulars, Uniforms, Creative Designs</p>
+            <p><strong>⭐ Experience:</strong> 20+ Years</p>
+            <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="openRequestModal()">Request a Style</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2024 Day by Day Fashions | Quality Tailoring Since 2005 | Kiburu, Near Star Energy</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;"><i class="fas fa-heart" style="color: var(--gold);"></i> Where Creativity Meets Precision</p>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/254725466781?text=Hello!%20I'm%20interested%20in%20your%20tailoring%20services" class="float-wa" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Request Modal -->
+<div id="requestModal" class="modal">
+    <div class="modal-content">
+        <h3>Request a Style</h3>
+        <p>Fill in your details and we'll contact you on WhatsApp within 24 hours.</p>
+        <form id="requestForm">
+            <input type="text" id="customerName" placeholder="Your Full Name" required>
+            <input type="tel" id="customerPhone" placeholder="Phone Number (e.g., 0725XXXXXX)" required>
+            <select id="styleType" required>
+                <option value="">Select Style Type</option>
+                <option value="Kitenge">Kitenge Design</option>
+                <option value="Circular">Circular Dress</option>
+                <option value="Uniform">School Uniform</option>
+                <option value="Creative">Creative Design</option>
+                <option value="Alteration">Alteration/Repair</option>
+            </select>
+            <input type="date" id="preferredDate" required>
+            <textarea id="specialInstructions" rows="3" placeholder="Special instructions or design details..."></textarea>
+            <input type="file" id="referencePhoto" accept="image/*">
+            <small style="color: #666;">Upload a reference photo (optional)</small>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Submit Request</button>
+            <button type="button" class="btn-outline" style="width: 100%; margin-top: 0.5rem;" onclick="closeModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Gallery Data
+    const galleryItems = [
+        { id: 1, category: 'kitenge', name: 'Elegant Kitenge Dress', image: 'https://placehold.co/600x400/9b2e2e/white?text=Kitenge+Dress+1' },
+        { id: 2, category: 'kitenge', name: 'Modern Kitenge Gown', image: 'https://placehold.co/600x400/d4a373/white?text=Kitenge+Gown' },
+        { id: 3, category: 'kitenge', name: 'Kitenge Skirt Set', image: 'https://placehold.co/600x400/e9c46a/white?text=Kitenge+Set' },
+        { id: 4, category: 'circular', name: 'Flowing Circular Dress', image: 'https://placehold.co/600x400/9b2e2e/white?text=Circular+Dress' },
+        { id: 5, category: 'circular', name: 'Circular Skirt', image: 'https://placehold.co/600x400/d4a373/white?text=Circular+Skirt' },
+        { id: 6, category: 'uniforms', name: 'School Uniform', image: 'https://placehold.co/600x400/e9c46a/white?text=School+Uniform' },
+        { id: 7, category: 'uniforms', name: 'Corporate Wear', image: 'https://placehold.co/600x400/9b2e2e/white?text=Corporate+Wear' },
+        { id: 8, category: 'creative', name: 'Creative African Design', image: 'https://placehold.co/600x400/d4a373/white?text=Creative+Design' },
+        { id: 9, category: 'creative', name: 'Modern Fusion Style', image: 'https://placehold.co/600x400/e9c46a/white?text=Fusion+Style' }
+    ];
+
+    function displayGallery(filter = 'all') {
+        const grid = document.getElementById('galleryGrid');
+        const filtered = filter === 'all' ? galleryItems : galleryItems.filter(item => item.category === filter);
+        
+        grid.innerHTML = filtered.map(item => `
+            <div class="gallery-item">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="gallery-info">
+                    <h4>${item.name}</h4>
+                    <button class="request-btn" onclick="openRequestWithStyle('${item.name}')">Request This Style</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterGallery(category) {
+        displayGallery(category);
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+
+    // FAQ Data
+    const faqs = [
+        { q: "How do I place an order?", a: "Select a style from our gallery, click 'Request This Style', fill in your details, and we'll contact you on WhatsApp within 24 hours." },
+        { q: "How long does it take to make a dress?", a: "Usually 3-7 days depending on the complexity of the design." },
+        { q: "Do I need to come for measurements?", a: "Yes! After you request a style, we'll schedule a measuring day (1 day after your request)." },
+        { q: "What fabrics do you work with?", a: "Kitenge, cotton, silk, linen, and any fabric you provide." },
+        { q: "Do you do home visits?", a: "Currently serving at our Kiburu location near Star Energy Gas Station." },
+        { q: "What payment methods do you accept?", a: "Cash and M-Pesa." },
+        { q: "Can I bring my own design inspiration?", a: "Absolutely! We love bringing your ideas to life." }
+    ];
+
+    function loadFAQ() {
+        const container = document.getElementById('faqContainer');
+        container.innerHTML = faqs.map((faq, index) => `
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    ${faq.q}
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    ${faq.a}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleFAQ(element) {
+        element.classList.toggle('active');
+    }
+
+    // Modal Functions
+    function openRequestModal() {
+        document.getElementById('requestModal').style.display = 'flex';
+        // Set default date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const dateInput = document.getElementById('preferredDate');
+        dateInput.min = tomorrow.toISOString().split('T')[0];
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+    }
+
+    function openRequestWithStyle(styleName) {
+        openRequestModal();
+        document.getElementById('styleType').value = styleName;
+    }
+
+    function closeModal() {
+        document.getElementById('requestModal').style.display = 'none';
+    }
+
+    // Form Submission
+    document.getElementById('requestForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('customerName').value;
+        const phone = document.getElementById('customerPhone').value;
+        const style = document.getElementById('styleType').value;
+        const date = document.getElementById('preferredDate').value;
+        const instructions = document.getElementById('specialInstructions').value;
+        
+        const message = `Hello! I'm interested in your tailoring services.%0A%0A*Customer Details:*%0AName: ${name}%0APhone: ${phone}%0AStyle: ${style}%0APreferred Measuring Date: ${date}%0AInstructions: ${instructions || 'None'}%0A%0APlease contact me to confirm my measuring appointment.`;
+        
+        const whatsappUrl = `https://wa.me/254725466781?text=${message}`;
+        
+        // Show success message
+        alert(`Thank you ${name}! We'll contact you on WhatsApp within 24 hours to confirm your measuring appointment for ${date}. Please expect a message from 0725 466 781.`);
+        
+        // Open WhatsApp
+        window.open(whatsappUrl, '_blank');
+        
+        // Reset form and close modal
+        this.reset();
+        closeModal();
+    });
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('requestModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+
+    // Initialize
+    displayGallery();
+    loadFAQ();
+    
+    // Set min date for date picker
+    const tomorrow = new Date();
+    tomorrow.set
